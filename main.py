@@ -15,13 +15,15 @@ ENTRY = (
     "cucumber crunches, 42g protein in 5 minutes."
 )
 OUTPUT_PATH = "/output/entry.txt"
+MIN_CHARS = 1
 MAX_CHARS = 180
 
 
 def check(entry: str) -> None:
-    if not 1 <= len(entry) <= MAX_CHARS:
+    if not MIN_CHARS <= len(entry) <= MAX_CHARS:
         raise ValueError(
-            f"entry must be 1-{MAX_CHARS} characters, got {len(entry)}"
+            f"entry must be {MIN_CHARS}-{MAX_CHARS} characters, "
+            f"got {len(entry)}"
         )
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
